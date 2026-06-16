@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Keep real files and directories accessible directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Support legacy QR URLs like /H96683/1 on static hosting.
+RewriteRule ^([^/]+)/([0-9]+)/?$ /?serialNo=$1&orgId=$2 [L,QSA]
